@@ -1,0 +1,272 @@
+rules_version = '2';
+
+// Reglas de seguridad de Cloud Firestore para InspectFlow.
+// Publíquelas en: Consola de Firebase > Firestore Database > Reglas (copiar y pegar > Publicar),
+// o con Firebase CLI: firebase deploy --only firestore:rules
+//
+// Resumen:
+//  - Solo usuarios autenticados (Firebase Authentication) acceden a los datos.
+//  - users/{uid}: cada usuario crea su propio perfil como INSPECTOR y solo puede cambiar su
+//    nombre y correo. El rol ADMIN se asigna desde la consola de Firebase.
+//  - Catálogos (categorías, ubicaciones, plantillas): lectura para todos; escritura solo ADMIN.
+//  - Inspecciones: solo un ADMIN las crea y solo las asigna a usuarios con rol INSPECTOR.
+//    Fecha programada dentro de la ventana de 8 días (según la hora del SERVIDOR) y máximo
+//    5 inspecciones por inspector y día (documentos schedules/{inspectorId}_{día}).
+//    El inspector solo lee y ejecuta las suyas; asignado, fecha y plantilla no cambian.
+//    Una inspección COMPLETADA ya no se modifica (salvo que un ADMIN la elimine).
+//  - Incidencias: solo el inspector asignado o un ADMIN.
+//  - Cada escritura debe incrementar "version" en 1 y usar la hora del servidor en "updatedAt"
+//    (base de la sincronización incremental y del control de conflictos).
+//  - Nada se borra físicamente: la eliminación es lógica (deleted = true).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------- funciones
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasProfile() {
+      return signedIn() && exists(userPath());
+    }
+
+    function isActive() {
+      return hasProfile() && get(userPath()).data.get('active', true) == true;
+    }
+
+    function isAdmin() {
+      return isActive() && get(userPath()).data.role == 'ADMIN';
+    }
+
+    function data() {
+      return request.resource.data;
+    }
+
+    function nonEmptyString(value) {
+      return value is string && value.size() > 0;
+    }
+
+    function validCreate() {
+      return data().version == 1
+          && data().deleted == false
+          && data().updatedAt == request.time;
+    }
+
+    function validUpdate() {
+      return data().version == resource.data.version + 1
+          && data().updatedAt == request.time;
+    }
+
+    // Solo el creador o un ADMIN pueden marcar un registro como eliminado.
+    function deletionAllowed() {
+      return data().deleted == false
+          || resource.data.deleted == true
+          || isAdmin()
+          || resource.data.createdById == request.auth.uid;
+    }
+
+    // Al eliminar una inspección, sus incidencias se marcan como eliminadas (cascada).
+    function inspectionDeleted(inspectionId) {
+      return get(/databases/$(database)/documents/inspections/$(inspectionId)).data.deleted == true;
+    }
+
+    // ------------------------------------------------ planificación (zona horaria UTC-6)
+    // El Salvador no usa horario de verano: el día local empieza a las 06:00 UTC.
+
+    // Inicio (en UTC) del día local que contiene el instante t.
+    function localDayStart(t) {
+      return (t - duration.value(6, 'h')).date() + duration.value(6, 'h');
+    }
+
+    // Inicio (en UTC) del día local 'yyyy-MM-dd'.
+    function dayStartFromKey(key) {
+      let parts = key.split('-');
+      return timestamp.date(int(parts[0]), int(parts[1]), int(parts[2])) + duration.value(6, 'h');
+    }
+
+    // scheduledDay coincide con el día local de scheduledAt.
+    function scheduleConsistent() {
+      return data().scheduledAt is timestamp
+          && data().scheduledDay is string
+          && data().scheduledAt >= dayStartFromKey(data().scheduledDay)
+          && data().scheduledAt < dayStartFromKey(data().scheduledDay) + duration.value(1, 'd');
+    }
+
+    // Ventana de planificación: hasta el final de (hoy + 8 días) según la hora del servidor.
+    // Se tolera 1 día hacia atrás para altas hechas sin conexión y sincronizadas después.
+    function withinPlanningWindow() {
+      return data().scheduledAt >= localDayStart(request.time) - duration.value(1, 'd')
+          && data().scheduledAt < localDayStart(request.time) + duration.value(9, 'd');
+    }
+
+    function isActiveInspector(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.role == 'INSPECTOR'
+          && get(/databases/$(database)/documents/users/$(uid)).data.get('active', true) == true;
+    }
+
+    function slotPath() {
+      return /databases/$(database)/documents/schedules/$(data().assignedToId + '_' + data().scheduledDay);
+    }
+
+    // La misma escritura (transacción) registró la inspección en el cupo diario del inspector.
+    function registeredInSlot(id) {
+      return existsAfter(slotPath()) && id in getAfter(slotPath()).data.inspections;
+    }
+
+    // Datos de planificación que nadie puede cambiar después de crear la inspección.
+    function planningUnchanged() {
+      return data().assignedToId == resource.data.assignedToId
+          && data().scheduledAt == resource.data.scheduledAt
+          && data().templateId == resource.data.templateId
+          && data().locationId == resource.data.locationId
+          && data().name == resource.data.name
+          && data().createdById == resource.data.createdById
+          && (data().participants == [resource.data.assignedToId]
+              || data().participants == resource.data.participants)
+          && (!('scheduledDay' in resource.data) || data().scheduledDay == resource.data.scheduledDay);
+    }
+
+    function participantsOf(inspectionId) {
+      return get(/databases/$(database)/documents/inspections/$(inspectionId)).data.participants;
+    }
+
+    // ---------------------------------------------------------------- usuarios
+
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+          && request.auth.uid == userId
+          && data().keys().hasOnly(['fullName', 'email', 'role', 'active', 'createdAt', 'updatedAt'])
+          && nonEmptyString(data().fullName)
+          && data().role == 'INSPECTOR'
+          && data().active == true;
+      allow update: if isAdmin()
+          || (signedIn()
+              && request.auth.uid == userId
+              && data().diff(resource.data).affectedKeys().hasOnly(['fullName', 'email', 'updatedAt'])
+              && nonEmptyString(data().fullName));
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------------- catálogos (datos maestros)
+
+    match /categories/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() && validCreate() && nonEmptyString(data().name);
+      allow update: if isAdmin() && validUpdate() && nonEmptyString(data().name);
+      allow delete: if false;
+    }
+
+    // Punto en el mapa (Google Maps): ambas coordenadas o ninguna, dentro de rango.
+    function validCoordinates() {
+      let lat = data().get('latitude', null);
+      let lng = data().get('longitude', null);
+      return (lat == null && lng == null)
+          || (lat is number && lng is number
+              && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180);
+    }
+
+    match /locations/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() && validCreate() && nonEmptyString(data().name) && validCoordinates();
+      allow update: if isAdmin() && validUpdate() && nonEmptyString(data().name) && validCoordinates();
+      allow delete: if false;
+    }
+
+    match /templates/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() && validCreate()
+          && nonEmptyString(data().name) && data().questions is list;
+      allow update: if isAdmin() && validUpdate()
+          && nonEmptyString(data().name) && data().questions is list;
+      allow delete: if false;
+    }
+
+    // Control de la carga del catálogo inicial.
+    match /meta/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------- inspecciones (transaccional)
+
+    match /inspections/{id} {
+      // ADMIN: todas. INSPECTOR: solo las asignadas a él (participants = [assignedToId]).
+      // "resource == null": permite comprobar si un documento aún no existe (transacción de creación).
+      allow get: if signedIn()
+          && (resource == null || isAdmin() || request.auth.uid in resource.data.participants);
+      // Las consultas de inspectores deben filtrar por participants (array-contains uid).
+      allow list: if isAdmin()
+          || (signedIn() && request.auth.uid in resource.data.participants);
+
+      // Crear/asignar: solo ADMIN, a un INSPECTOR activo, dentro de la ventana y con cupo.
+      allow create: if isAdmin()
+          && validCreate()
+          && nonEmptyString(data().name)
+          && data().status == 'PENDIENTE'
+          && data().createdById == request.auth.uid
+          && isActiveInspector(data().assignedToId)
+          && data().participants == [data().assignedToId]
+          && scheduleConsistent()
+          && withinPlanningWindow()
+          && registeredInSlot(id);
+
+      // Ejecutar: solo el inspector asignado, mientras no esté completada (aunque esté vencida).
+      // Supervisar: el ADMIN no modifica la ejecución; solo puede eliminarla (lógicamente).
+      allow update: if isActive()
+          && validUpdate()
+          && planningUnchanged()
+          && ((request.auth.uid == resource.data.assignedToId
+                  && resource.data.status != 'COMPLETADA'
+                  && data().deleted == false)
+              || (isAdmin()
+                  && data().diff(resource.data).affectedKeys()
+                      .hasOnly(['deleted', 'version', 'updatedAt', 'clientUpdatedAt', 'participants', 'scheduledDay'])));
+
+      allow delete: if false;
+    }
+
+    // Cupos diarios por inspector: schedules/{inspectorId}_{yyyy-MM-dd} = { inspections: [ids] }.
+    // Solo ADMIN (al crear o eliminar inspecciones, dentro de la misma transacción). Nunca más de 5.
+    match /schedules/{slotId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+          && slotId == data().inspectorId + '_' + data().day
+          && data().inspections is list
+          && data().inspections.size() <= 5;
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------------- incidencias (transaccional)
+
+    match /incidents/{id} {
+      allow get: if signedIn()
+          && (resource == null || isAdmin() || request.auth.uid in resource.data.participants);
+      allow list: if isAdmin()
+          || (signedIn() && request.auth.uid in resource.data.participants);
+
+      allow create: if isActive()
+          && validCreate()
+          && nonEmptyString(data().description)
+          && data().createdById == request.auth.uid
+          && data().participants == participantsOf(data().inspectionId)
+          && (isAdmin() || request.auth.uid in data().participants);
+
+      allow update: if isActive()
+          && validUpdate()
+          && (isAdmin() || request.auth.uid in resource.data.participants)
+          && data().createdById == resource.data.createdById
+          && data().inspectionId == resource.data.inspectionId
+          && (data().participants == resource.data.participants
+              || data().participants == participantsOf(data().inspectionId))
+          && (deletionAllowed() || inspectionDeleted(data().inspectionId));
+
+      allow delete: if false;
+    }
+  }
+}
