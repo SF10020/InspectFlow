@@ -1,0 +1,17 @@
+# Copie las líneas que necesite a local.properties (Android Studio crea ese archivo con sdk.dir).
+
+# Backend remoto: firebase (predeterminado) o rest (API REST propia de la carpeta backend/).
+# inspectflow.backend=firebase
+
+# ---- Solo si inspectflow.backend=rest ----
+# URL del API usada por la app (debe terminar en "/").
+
+# Emulador + backend local (valor por defecto si no se define):
+# inspectflow.apiUrl.debug=http://10.0.2.2:8080/
+
+# Teléfono en la misma red Wi-Fi que la PC con el backend:
+# inspectflow.apiUrl.debug=http://192.168.1.50:8080/
+
+# Servidor en la nube (HTTPS obligatorio en release):
+# inspectflow.apiUrl.debug=https://20-51-10-7.sslip.io/
+# inspectflow.apiUrl.release=https://20-51-10-7.sslip.io/

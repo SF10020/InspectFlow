@@ -1,0 +1,27 @@
+# Secretos
+.env
+deploy/.env
+*.jks
+*.keystore
+local.properties
+# Configuración del proyecto Firebase (se descarga de la consola; no se versiona)
+google-services.json
+
+# Compilaciones
+backend/target/
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+*.iml
+.DS_Store
+
+# Build de Gradle en la raíz
+/.gradle/
+/build/
+/.idea/
+/local.properties
+
+# Archivos de trabajo que no forman parte del proyecto
+/Claude outputs/
+*.zip
