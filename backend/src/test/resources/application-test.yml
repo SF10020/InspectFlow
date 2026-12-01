@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:inspectflow;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+app:
+  jwt:
+    secret: clave-de-pruebas-unitarias-no-usar-en-produccion-0123456789
+  admin:
+    email: admin@test.local
+    password: AdminPrueba123
