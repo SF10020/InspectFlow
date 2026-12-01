@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15: se conserva el comportamiento clásico de barras del sistema (sin edge-to-edge forzado) -->
+    <style name="Platform.Theme.InspectFlow" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

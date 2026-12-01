@@ -1,0 +1,429 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "c0000000-0000-0000-0000-000000000001",
+      "name": "Seguridad",
+      "description": "Seguridad industrial y de personas",
+      "color": "#059669"
+    },
+    {
+      "id": "c0000000-0000-0000-0000-000000000002",
+      "name": "Eléctrica",
+      "description": "Instalaciones y equipos eléctricos",
+      "color": "#D97706"
+    },
+    {
+      "id": "c0000000-0000-0000-0000-000000000003",
+      "name": "Calidad",
+      "description": "Auditorías y control de calidad",
+      "color": "#2563EB"
+    },
+    {
+      "id": "c0000000-0000-0000-0000-000000000004",
+      "name": "Mantenimiento",
+      "description": "Mantenimiento preventivo de instalaciones",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "c0000000-0000-0000-0000-000000000005",
+      "name": "Limpieza",
+      "description": "Orden y limpieza de espacios",
+      "color": "#0891B2"
+    }
+  ],
+  "locations": [
+    {
+      "id": "a0000000-0000-0000-0000-000000000001",
+      "name": "Edificio Norte",
+      "address": "Planta 3",
+      "description": "Oficinas y cuarto eléctrico principal"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000002",
+      "name": "Laboratorio de Cómputo A",
+      "address": "Edificio de Ingeniería, 2.º nivel",
+      "description": "Laboratorio con 30 equipos"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000003",
+      "name": "Aula 101",
+      "address": "Edificio de Aulas A",
+      "description": "Aula de clases teóricas"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000004",
+      "name": "Oficina Administrativa 02",
+      "address": "Edificio Administrativo",
+      "description": "Área de atención al público"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000005",
+      "name": "Almacén A",
+      "address": "Bodega principal",
+      "description": "Almacenamiento de insumos"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000006",
+      "name": "Sector Sur",
+      "address": "Planta baja",
+      "description": "Cocina y área de calderas"
+    }
+  ],
+  "templates": [
+    {
+      "id": "b0000000-0000-0000-0000-000000000001",
+      "name": "Inspección Eléctrica",
+      "description": "Revisión general de tableros, cableado, tomacorrientes, puesta a tierra e iluminación de emergencia",
+      "categoryId": "c0000000-0000-0000-0000-000000000002",
+      "estimatedMinutes": 15,
+      "questions": [
+        {
+          "id": "d0000000-0000-0000-0001-000000000001",
+          "text": "Tablero eléctrico principal cerrado, rotulado y sin daños visibles",
+          "position": 1,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000002",
+          "text": "Interruptores (breakers) identificados por circuito",
+          "position": 2,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000003",
+          "text": "Sin cables expuestos, empalmes improvisados ni aislamiento dañado",
+          "position": 3,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000004",
+          "text": "Tomacorrientes y apagadores fijos, con tapa y sin señales de sobrecalentamiento",
+          "position": 4,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000005",
+          "text": "Sin sobrecarga de extensiones ni regletas conectadas en cadena",
+          "position": 5,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000006",
+          "text": "Sistema de puesta a tierra conectado y en buen estado",
+          "position": 6,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000007",
+          "text": "Canalizaciones y tuberías eléctricas aseguradas y sin daños",
+          "position": 7,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000008",
+          "text": "Iluminación de emergencia funcional",
+          "position": 8,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000009",
+          "text": "Señalización de riesgo eléctrico visible en tableros y cuartos eléctricos",
+          "position": 9,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000010",
+          "text": "Área frente a los tableros despejada (al menos 1 m)",
+          "position": 10,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000011",
+          "text": "Protección diferencial probada en zonas húmedas",
+          "position": 11,
+          "required": false
+        },
+        {
+          "id": "d0000000-0000-0000-0001-000000000012",
+          "text": "Registro de mantenimiento eléctrico actualizado",
+          "position": 12,
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000002",
+      "name": "Inspección de Equipos",
+      "description": "Estado físico, funcionamiento seguro y mantenimiento de equipos y maquinaria",
+      "categoryId": "c0000000-0000-0000-0000-000000000004",
+      "estimatedMinutes": 12,
+      "questions": [
+        {
+          "id": "d0000000-0000-0000-0002-000000000001",
+          "text": "Equipo identificado con código de inventario o placa",
+          "position": 1,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000002",
+          "text": "Estado físico general sin golpes, fisuras ni piezas faltantes",
+          "position": 2,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000003",
+          "text": "Cable de alimentación y enchufe en buen estado",
+          "position": 3,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000004",
+          "text": "Enciende y opera sin ruidos, vibraciones ni olores anormales",
+          "position": 4,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000005",
+          "text": "Guardas y protecciones instaladas en su lugar",
+          "position": 5,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000006",
+          "text": "Botón de paro de emergencia o interruptor de apagado accesible y funcional",
+          "position": 6,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000007",
+          "text": "Ventilación del equipo libre de obstrucciones y polvo",
+          "position": 7,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000008",
+          "text": "Advertencias e instrucciones de uso seguro visibles",
+          "position": 8,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000009",
+          "text": "Mantenimiento preventivo vigente (etiqueta o bitácora)",
+          "position": 9,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000010",
+          "text": "Manual o instructivo de operación disponible",
+          "position": 10,
+          "required": false
+        },
+        {
+          "id": "d0000000-0000-0000-0002-000000000011",
+          "text": "Equipo de protección personal requerido disponible",
+          "position": 11,
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000003",
+      "name": "Revisión de Seguridad",
+      "description": "Elementos de prevención y respuesta ante emergencias",
+      "categoryId": "c0000000-0000-0000-0000-000000000001",
+      "estimatedMinutes": 12,
+      "questions": [
+        {
+          "id": "d0000000-0000-0000-0003-000000000001",
+          "text": "Extintores cargados y con fecha vigente",
+          "position": 1,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0003-000000000002",
+          "text": "Salidas de emergencia despejadas",
+          "position": 2,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0003-000000000003",
+          "text": "Señalización de evacuación visible",
+          "position": 3,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0003-000000000004",
+          "text": "Botiquín de primeros auxilios completo",
+          "position": 4,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0003-000000000005",
+          "text": "Iluminación de emergencia funcional",
+          "position": 5,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0003-000000000006",
+          "text": "Detectores de humo operativos",
+          "position": 6,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000004",
+      "name": "Auditoría de Calidad",
+      "description": "Cumplimiento de procedimientos y registros",
+      "categoryId": "c0000000-0000-0000-0000-000000000003",
+      "estimatedMinutes": 15,
+      "questions": [
+        {
+          "id": "d0000000-0000-0000-0004-000000000001",
+          "text": "Procedimientos documentados disponibles",
+          "position": 1,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0004-000000000002",
+          "text": "Registros de control actualizados",
+          "position": 2,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0004-000000000003",
+          "text": "Equipos de medición calibrados",
+          "position": 3,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0004-000000000004",
+          "text": "Productos no conformes identificados",
+          "position": 4,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0004-000000000005",
+          "text": "Orden y limpieza del área (5S)",
+          "position": 5,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000005",
+      "name": "Protocolo de Gas",
+      "description": "Revisión de instalaciones de gas",
+      "categoryId": "c0000000-0000-0000-0000-000000000004",
+      "estimatedMinutes": 10,
+      "questions": [
+        {
+          "id": "d0000000-0000-0000-0005-000000000001",
+          "text": "Verificar ausencia de olor a gas",
+          "position": 1,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0005-000000000002",
+          "text": "Revisar válvulas de corte",
+          "position": 2,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0005-000000000003",
+          "text": "Comprobar estado de mangueras y conexiones",
+          "position": 3,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0005-000000000004",
+          "text": "Ventilación del área adecuada",
+          "position": 4,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0005-000000000005",
+          "text": "Detector de gas operativo",
+          "position": 5,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000006",
+      "name": "Inspección de Aseo",
+      "description": "Orden, limpieza e higiene de áreas de trabajo, aulas y servicios sanitarios",
+      "categoryId": "c0000000-0000-0000-0000-000000000005",
+      "estimatedMinutes": 10,
+      "questions": [
+        {
+          "id": "d0000000-0000-0000-0006-000000000001",
+          "text": "Pisos limpios, secos y sin residuos",
+          "position": 1,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000002",
+          "text": "Escritorios, mesas y superficies de trabajo limpias",
+          "position": 2,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000003",
+          "text": "Basureros vaciados, con bolsa y tapa",
+          "position": 3,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000004",
+          "text": "Servicios sanitarios limpios y desinfectados",
+          "position": 4,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000005",
+          "text": "Dispensadores de jabón, papel y alcohol gel abastecidos",
+          "position": 5,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000006",
+          "text": "Sin malos olores ni presencia de plagas",
+          "position": 6,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000007",
+          "text": "Pasillos y salidas libres de obstáculos",
+          "position": 7,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000008",
+          "text": "Productos de limpieza rotulados y guardados en el lugar designado",
+          "position": 8,
+          "required": true
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000009",
+          "text": "Desechos separados según su tipo (común, reciclable, orgánico)",
+          "position": 9,
+          "required": false
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000010",
+          "text": "Ventanas, puertas y vidrios limpios",
+          "position": 10,
+          "required": false
+        },
+        {
+          "id": "d0000000-0000-0000-0006-000000000011",
+          "text": "Bitácora de limpieza firmada y al día",
+          "position": 11,
+          "required": false
+        }
+      ]
+    }
+  ]
+}

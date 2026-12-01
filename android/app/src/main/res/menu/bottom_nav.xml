@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los id coinciden con los destinos de main_nav.xml (NavigationUI) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/inspectionsFragment"
+        android:icon="@drawable/ic_inspections"
+        android:title="@string/nav_inspections" />
+    <item
+        android:id="@+id/syncFragment"
+        android:icon="@drawable/ic_sync"
+        android:title="@string/nav_sync" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solo en compilaciones DEBUG: permite HTTP para probar contra el backend local
+  (emulador 10.0.2.2 o la IP de la PC en la red local). La versión release exige HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

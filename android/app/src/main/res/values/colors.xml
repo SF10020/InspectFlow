@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta modo CLARO (tomada de los mockups de Figma: marrón #522504 + neutros) -->
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Marca -->
+    <color name="primary">#522504</color>
+    <color name="primary_dark">#3A1A04</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#F5F0EB</color>
+    <color name="on_primary_container">#522504</color>
+    <color name="accent_text">#522504</color>
+    <color name="brand_title">#2B1203</color>
+    <color name="brand_subtitle">#5B6B4F</color>
+    <color name="brand_icon_bg">#F5F0EB</color>
+    <color name="brand_icon_stroke">#522504</color>
+
+    <!-- Encabezados -->
+    <color name="header_bg">#522504</color>
+    <color name="on_header">#FFFFFF</color>
+    <color name="on_header_secondary">#EADBD0</color>
+    <color name="header_button_bg">#33FFFFFF</color>
+
+    <!-- Superficies y texto -->
+    <color name="bg_screen">#F3F4F6</color>
+    <color name="bg_auth">#FDFBF7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F9FAFB</color>
+    <color name="border">#E5E7EB</color>
+    <color name="divider">#EEEFF1</color>
+    <color name="track">#E5E7EB</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_tertiary">#9CA3AF</color>
+    <color name="link">#1F2937</color>
+
+    <!-- Formularios -->
+    <color name="input_bg">#FFFFFF</color>
+    <color name="input_stroke">#D1D5DB</color>
+    <color name="input_focus">#522504</color>
+    <color name="checkbox_checked">#522504</color>
+
+    <!-- Estados de inspección -->
+    <color name="pending_bg">#F5F0EB</color>
+    <color name="pending_fg">#522504</color>
+    <color name="pending_border">#C9B6A6</color>
+    <color name="progress_bg">#DBEAFE</color>
+    <color name="progress_fg">#2563EB</color>
+    <color name="progress_border">#93C5FD</color>
+    <color name="done_bg">#D1FAE5</color>
+    <color name="done_fg">#059669</color>
+    <color name="done_border">#6EE7B7</color>
+    <color name="error_bg">#FEE2E2</color>
+    <color name="error_fg">#DC2626</color>
+    <color name="error_border">#FCA5A5</color>
+    <color name="warning_bg">#FEF3C7</color>
+    <color name="warning_fg">#B45309</color>
+    <color name="warning_border">#FCD34D</color>
+    <color name="neutral_bg">#F3F4F6</color>
+    <color name="neutral_fg">#4B5563</color>
+    <color name="neutral_border">#D1D5DB</color>
+    <color name="success_banner_bg">#E2FEEF</color>
+    <color name="success_banner_fg">#16A34A</color>
+    <color name="success_banner_border">#8BE2A4</color>
+    <color name="danger">#DC2626</color>
+
+    <!-- Navegación -->
+    <color name="nav_selected">#522504</color>
+    <color name="nav_unselected">#9CA3AF</color>
+    <color name="pill_bg">#E5E7EB</color>
+    <color name="pill_text_default">#374151</color>
+
+    <!-- Prioridad de incidencias -->
+    <color name="priority_high">#DC2626</color>
+    <color name="priority_medium">#D97706</color>
+    <color name="priority_low">#059669</color>
+</resources>

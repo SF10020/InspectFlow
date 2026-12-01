@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Capa por versión de plataforma (ver values-v27 y values-v35) -->
+    <style name="Platform.Theme.InspectFlow" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!-- Tema base: Material 3 DayNight. Los colores cambian automáticamente con values-night -->
+    <style name="Base.Theme.InspectFlow" parent="Platform.Theme.InspectFlow">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_primary_container</item>
+        <item name="colorTertiary">@color/progress_fg</item>
+        <item name="colorError">@color/error_fg</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="android:colorBackground">@color/bg_screen</item>
+        <item name="android:windowBackground">@color/bg_screen</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_alt</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_alt</item>
+        <item name="colorOutline">@color/border</item>
+        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="android:statusBarColor">@color/header_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+
+        <item name="materialButtonStyle">@style/Widget.InspectFlow.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.InspectFlow.Button.Outlined</item>
+        <item name="textInputStyle">@style/Widget.InspectFlow.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.InspectFlow.Card</item>
+        <item name="bottomNavigationStyle">@style/Widget.InspectFlow.BottomNavigation</item>
+        <item name="checkboxStyle">@style/Widget.InspectFlow.CheckBox</item>
+        <item name="materialSwitchStyle">@style/Widget.InspectFlow.Switch</item>
+        <item name="floatingActionButtonStyle">@style/Widget.InspectFlow.Fab</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.InspectFlow.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.InspectFlow.Dialog</item>
+        <item name="materialCalendarTheme">@style/ThemeOverlay.InspectFlow.Picker</item>
+        <item name="materialTimePickerTheme">@style/ThemeOverlay.InspectFlow.TimePicker</item>
+        <item name="snackbarStyle">@style/Widget.InspectFlow.Snackbar</item>
+    </style>
+
+    <style name="Theme.InspectFlow" parent="Base.Theme.InspectFlow" />
+
+    <!-- Pantallas de acceso: fondo crema (claro) / negro (oscuro), como en los mockups -->
+    <style name="Theme.InspectFlow.Auth" parent="Base.Theme.InspectFlow">
+        <item name="android:windowBackground">@color/bg_auth</item>
+        <item name="android:statusBarColor">@color/bg_auth</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+    </style>
+
+    <!-- Superposiciones -->
+    <style name="ThemeOverlay.InspectFlow.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/accent_text</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+    </style>
+
+    <style name="ThemeOverlay.InspectFlow.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.InspectFlow.BottomSheet</item>
+    </style>
+
+    <style name="ThemeOverlay.InspectFlow.Picker" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="colorPrimary">@color/accent_text</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+    </style>
+    <style name="ThemeOverlay.InspectFlow.TimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="colorPrimary">@color/accent_text</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_alt</item>
+    </style>
+</resources>

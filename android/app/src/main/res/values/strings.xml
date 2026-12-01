@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InspectFlow</string>
+    <string name="brand_name">INSPECTFlow</string>
+    <string name="brand_subtitle">Software de inspecciones</string>
+
+    <!-- Autenticación -->
+    <string name="label_email">Correo electrónico</string>
+    <string name="label_password">Contraseña</string>
+    <string name="label_full_name">Nombre completo</string>
+    <string name="hint_email">nombre@empresa.com</string>
+    <string name="hint_password">••••••••</string>
+    <string name="hint_full_name">Tu nombre y apellidos</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="forgot_password_title">Recuperar contraseña</string>
+    <string name="forgot_password_need_email">Escribe tu correo para recuperar la contraseña</string>
+    <string name="forgot_password_confirm">Enviaremos un enlace para restablecer la contraseña a %1$s.</string>
+    <string name="forgot_password_send">Enviar enlace</string>
+    <string name="forgot_password_sent">Si %1$s está registrado, recibirás un enlace para restablecer tu contraseña.</string>
+    <string name="forgot_password_message">Por seguridad, el restablecimiento de contraseña lo realiza el administrador del sistema. Contacta a tu administrador de InspectFlow indicando tu correo registrado.</string>
+    <string name="action_login">Iniciar Sesión</string>
+    <string name="action_logging_in">Ingresando…</string>
+    <string name="action_retry_login">Volver a Intentar</string>
+    <string name="no_account">¿No tienes una cuenta?</string>
+    <string name="action_go_register">Regístrate</string>
+    <string name="has_account">¿Ya tienes una cuenta?</string>
+    <string name="action_go_login">Inicia Sesión</string>
+    <string name="action_create_account">Crear Cuenta</string>
+    <string name="action_creating_account">Creando cuenta…</string>
+    <string name="register_success">Tu cuenta ha sido registrada con éxito.</string>
+    <string name="action_continue">Continuar</string>
+    <string name="password_helper">Mínimo 8 caracteres</string>
+    <string name="server_label">Servidor: %1$s</string>
+    <string name="error_login_generic">Correo o contraseña incorrectos. Inténtalo de nuevo.</string>
+    <string name="error_required_email">Ingresa tu correo electrónico</string>
+    <string name="error_invalid_email">Revisa que el correo sea correcto</string>
+    <string name="error_required_password">Ingresa tu contraseña</string>
+    <string name="error_short_password">La contraseña debe tener al menos 8 caracteres</string>
+    <string name="error_required_name">Ingresa tu nombre completo</string>
+    <string name="error_required_fields">Completa los campos obligatorios para continuar.</string>
+
+    <!-- Navegación inferior -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_inspections">Inspecciones</string>
+    <string name="nav_sync">Sincronizar</string>
+    <string name="nav_profile">Perfil</string>
+
+    <!-- Conectividad -->
+    <string name="banner_offline">Sin conexión: los cambios se guardan en el dispositivo y se sincronizarán después.</string>
+    <string name="banner_offline_mode">Modo offline activo: la sincronización está pausada.</string>
+
+    <!-- Dashboard -->
+    <string name="greeting">¡Hola, %1$s!</string>
+    <string name="summary_title">Resumen de inspecciones</string>
+    <string name="status_pending_plural">Pendientes</string>
+    <string name="status_in_progress_plural">En progreso</string>
+    <string name="status_completed_plural">Completadas</string>
+    <string name="empty_dashboard_title">Aún no hay inspecciones</string>
+    <string name="empty_dashboard_message">Crea tu primera inspección para comenzar a registrar hallazgos y dar seguimiento al trabajo.</string>
+    <string name="action_create_inspection">Crear inspección</string>
+    <string name="upcoming_title">Próximas inspecciones</string>
+    <string name="see_all">Ver todas</string>
+    <string name="recent_activity">Actividad reciente</string>
+    <string name="no_upcoming">No hay inspecciones pendientes.</string>
+    <string name="no_activity">Sin actividad reciente.</string>
+    <string name="cd_alerts">Notificaciones</string>
+
+    <!-- Estados -->
+    <string name="status_pending">Pendiente</string>
+    <string name="status_in_progress">En progreso</string>
+    <string name="status_completed">Completada</string>
+    <string name="progress_label">Progreso</string>
+    <string name="unassigned">Sin asignar</string>
+
+    <!-- Lista de inspecciones -->
+    <string name="inspections_title">Inspecciones</string>
+    <string name="tab_pending">Pendientes (%1$d)</string>
+    <string name="tab_completed">Completadas (%1$d)</string>
+    <string name="search_hint">Buscar por nombre, ubicación o inspector</string>
+    <string name="empty_pending">No hay inspecciones pendientes. Toca + para crear una.</string>
+    <string name="empty_completed">Aún no hay inspecciones completadas.</string>
+    <string name="empty_search">No hay resultados para tu búsqueda.</string>
+    <string name="cd_search">Buscar</string>
+    <string name="cd_new_inspection">Nueva inspección</string>
+    <string name="cd_pending_sync">Pendiente de sincronizar</string>
+
+    <!-- Plantillas -->
+    <string name="choose_template">Elegir plantilla</string>
+    <string name="continue_with_template">Continuar con la plantilla</string>
+    <string name="template_meta">%1$d preguntas • %2$d min</string>
+    <string name="empty_templates">No hay plantillas disponibles. Sincroniza o solicita al administrador que registre una.</string>
+
+    <!-- Crear inspección -->
+    <string name="back_to_inspections">Volver a inspecciones</string>
+    <string name="create_inspection_title">Crear Inspección</string>
+    <string name="template_selected">Plantilla: %1$s</string>
+    <string name="label_inspection_name">Nombre de inspección</string>
+    <string name="label_location">Ubicación</string>
+    <string name="label_date">Fecha</string>
+    <string name="label_time">Hora estimada</string>
+    <string name="label_inspector">Inspector asignado</string>
+    <string name="hint_required">Campo obligatorio</string>
+    <string name="hint_select_location">Selecciona una ubicación</string>
+    <string name="hint_select_date">Selecciona una fecha</string>
+    <string name="hint_select_time">Selecciona una hora</string>
+    <string name="hint_select_inspector">Selecciona un inspector</string>
+    <string name="error_inspection_name">Escribe un nombre para la inspección</string>
+    <string name="error_location">La ubicación es obligatoria</string>
+    <string name="error_date">Selecciona una fecha</string>
+    <string name="error_time">Selecciona una hora</string>
+    <string name="error_inspector">Selecciona un inspector</string>
+    <string name="action_save">Guardar</string>
+    <string name="inspection_created">Inspección guardada en el dispositivo</string>
+
+    <!-- Ejecución / detalle -->
+    <string name="assigned_suffix">%1$s (Asignado)</string>
+    <string name="general_progress">Progreso general</string>
+    <string name="compliance_value">Cumplimiento: %1$d%%</string>
+    <string name="checkpoints_title">Puntos de control (%1$d)</string>
+    <string name="checkpoints_hint">Toca un punto para registrar el resultado y las observaciones.</string>
+    <string name="incidents_title">Incidencias (%1$d)</string>
+    <string name="no_incidents">Sin incidencias registradas.</string>
+    <string name="action_add_incident">Registrar incidencia</string>
+    <string name="label_general_notes">Observaciones generales</string>
+    <string name="hint_general_notes">Notas generales de la inspección (opcional)</string>
+    <string name="action_complete_inspection">Completar Inspección</string>
+    <string name="action_delete_inspection">Eliminar inspección</string>
+    <string name="read_only_completed">Inspección completada: se muestra en modo de solo lectura.</string>
+    <string name="result_complies">Cumple</string>
+    <string name="result_fails">No cumple</string>
+    <string name="result_na">No aplica</string>
+    <string name="optional">Opcional</string>
+    <string name="summary_results">Cumple %1$d • No cumple %2$d • No aplica %3$d</string>
+    <string name="confirm_complete_title">¿Completar inspección?</string>
+    <string name="confirm_complete_message">Una vez completada ya no podrá modificarse. Cumplimiento actual: %1$d%%.</string>
+    <string name="confirm_delete_title">¿Eliminar inspección?</string>
+    <string name="confirm_delete_message">Se eliminará la inspección, sus respuestas e incidencias.</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_complete">Completar</string>
+    <string name="sync_state_synced">Sincronizada con el servidor</string>
+    <string name="sync_state_pending">Pendiente de sincronizar</string>
+    <string name="sync_state_error">Error de sincronización: %1$s</string>
+    <string name="notes_saved">Observaciones guardadas</string>
+
+    <!-- Hoja de respuesta -->
+    <string name="checkpoint_label">Punto de control</string>
+    <string name="label_observation">Observación (opcional)</string>
+    <string name="hint_observation">Escribe una observación…</string>
+    <string name="action_clear_answer">Quitar</string>
+    <string name="action_incident_for_point">Registrar incidencia para este punto</string>
+    <string name="error_select_result">Selecciona un resultado</string>
+
+    <!-- Incidencias -->
+    <string name="back_to_inspection">Volver a la inspección</string>
+    <string name="new_incident_title">Nueva incidencia</string>
+    <string name="label_related_question">Punto de control asociado (opcional)</string>
+    <string name="hint_related_question">Sin punto asociado (incidencia general)</string>
+    <string name="label_description">Descripción *</string>
+    <string name="hint_incident_description">Describe la incidencia encontrada…</string>
+    <string name="label_priority">Prioridad</string>
+    <string name="priority_high">Alta</string>
+    <string name="priority_medium">Media</string>
+    <string name="priority_low">Baja</string>
+    <string name="action_save_incident">Guardar incidencia</string>
+    <string name="error_description">Describe la incidencia</string>
+    <string name="incident_saved">Incidencia registrada</string>
+    <string name="incident_open">Abierta</string>
+    <string name="incident_resolved">Resuelta</string>
+    <string name="incident_actions_title">Incidencia</string>
+    <string name="action_mark_resolved">Marcar como resuelta</string>
+    <string name="action_mark_open">Reabrir incidencia</string>
+    <string name="general_incident">Incidencia general</string>
+
+    <!-- Inspección completada -->
+    <string name="inspection_completed_success">Inspección completada exitosamente</string>
+    <string name="completed_summary">Cumplimiento: %1$d%% • %2$d incidencia(s)</string>
+    <string name="completed_sync_note">Se sincronizará automáticamente con el servidor.</string>
+    <string name="action_view_detail">Ver detalle</string>
+
+    <!-- Sincronización -->
+    <string name="sync_title">Sincronización</string>
+    <string name="sync_subtitle">Administra el estado de tus datos de campo</string>
+    <string name="sync_pending">Pendientes</string>
+    <string name="sync_synced">Sincronizadas</string>
+    <string name="sync_errors">Errores</string>
+    <string name="action_sync_now">Sincronizar con Servidor</string>
+    <string name="action_syncing">Sincronizando…</string>
+    <string name="action_retry_sync">Reintentar sincronización</string>
+    <string name="last_sync">Última sincronización: %1$s</string>
+    <string name="never_synced">Aún no se ha sincronizado</string>
+    <string name="unsynced_title">Sin sincronizar (%1$d)</string>
+    <string name="errors_title">Elementos con error (%1$d)</string>
+    <string name="sync_failed_title">Falló la sincronización</string>
+    <string name="all_synced_title">Todo está sincronizado</string>
+    <string name="all_synced_message">No hay elementos pendientes. Tus datos de campo están seguros en el servidor.</string>
+    <string name="sync_log_title">Bitácora de sincronización</string>
+    <string name="no_log">Sin registros todavía.</string>
+    <string name="session_expired">Tu sesión expiró. Inicia sesión nuevamente para seguir sincronizando (tus datos locales se conservan).</string>
+    <string name="action_relogin">Iniciar sesión</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="error_label">Error</string>
+    <string name="pending_label">Pendiente</string>
+    <string name="deleted_label">Eliminación</string>
+    <string name="type_inspection">Inspección</string>
+    <string name="type_incident">Incidencia</string>
+    <string name="type_location">Ubicación</string>
+    <string name="type_category">Categoría</string>
+    <string name="type_template">Plantilla</string>
+    <string name="progress_percent">%1$d%% completado</string>
+
+    <!-- Perfil -->
+    <string name="section_account">Cuenta</string>
+    <string name="section_catalogs">Catálogos</string>
+    <string name="section_app">Aplicación</string>
+    <string name="edit_profile">Editar perfil</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="offline_mode">Modo offline</string>
+    <string name="offline_mode_hint">Pausa la sincronización; todo se guarda en el dispositivo</string>
+    <string name="dark_mode">Modo Oscuro</string>
+    <string name="logout">Cerrar Sesión</string>
+    <string name="stat_completed">Completadas</string>
+    <string name="stat_month">Este mes</string>
+    <string name="stat_on_time">A tiempo</string>
+    <string name="role_admin">Administrador</string>
+    <string name="role_inspector">Inspector</string>
+    <string name="catalog_locations">Ubicaciones</string>
+    <string name="catalog_categories">Categorías</string>
+    <string name="catalog_templates">Plantillas de inspección</string>
+    <string name="app_version">InspectFlow v%1$s</string>
+    <string name="logout_title">¿Cerrar sesión?</string>
+    <string name="logout_message">Se borrarán los datos guardados en este dispositivo.</string>
+    <string name="logout_unsynced_message">Tienes %1$d cambio(s) sin sincronizar. No se borrarán: puedes enviarlos ahora o salir y conservarlos en este dispositivo hasta que vuelvas a iniciar sesión con esta cuenta.</string>
+    <string name="logout_sync_and_exit">Sincronizar y salir</string>
+    <string name="logout_keep_and_exit">Salir y conservar</string>
+    <string name="logout_stay">Quedarme</string>
+    <string name="logout_in_progress">Cerrando sesión…</string>
+    <string name="logout_sync_failed_title">No se pudo sincronizar todo</string>
+    <string name="logout_sync_failed_message">Quedan %1$d cambio(s) sin enviar. %2$s\n\nPuedes quedarte e intentarlo más tarde, o salir y conservarlos en este dispositivo.</string>
+    <string name="logout_sync_failed_generic">No se pudieron enviar los cambios. %1$s\n\nPuedes quedarte e intentarlo más tarde, o salir y conservarlos en este dispositivo.</string>
+
+    <!-- Editar perfil -->
+    <string name="back_to_profile">Volver al perfil</string>
+    <string name="edit_profile_title">Modifica la información de tu perfil</string>
+    <string name="label_new_password">Nueva contraseña (opcional)</string>
+    <string name="label_current_password">Contraseña actual</string>
+    <string name="current_password_helper">Requerida si cambias el correo o la contraseña</string>
+    <string name="action_save_changes">Guardar Cambios</string>
+    <string name="error_current_password">Ingresa tu contraseña actual</string>
+    <string name="error_current_password_email">Ingresa tu contraseña actual para cambiar el correo</string>
+    <string name="profile_updated">Perfil actualizado</string>
+
+    <!-- Notificaciones (alertas locales) -->
+    <string name="alerts_title">Notificaciones</string>
+    <string name="alerts_subtitle">Alertas generadas a partir de tus datos</string>
+    <string name="no_alerts">No tienes alertas pendientes.</string>
+    <string name="back">Volver</string>
+    <string name="alert_sync_errors">%1$d registro(s) con error de sincronización</string>
+    <string name="alert_sync_errors_msg">Revisa la pantalla de Sincronización y reintenta el envío.</string>
+    <string name="alert_pending_changes">%1$d cambio(s) pendientes de sincronizar</string>
+    <string name="alert_pending_changes_msg">Se enviarán automáticamente cuando haya conexión.</string>
+    <string name="alert_overdue">Inspección vencida: %1$s</string>
+    <string name="alert_today">Programada para hoy: %1$s</string>
+
+    <!-- Catálogos -->
+    <string name="catalog_empty">No hay registros. Sincroniza para descargar el catálogo.</string>
+    <string name="catalog_admin_hint">Toca un elemento para editarlo o el botón + para agregar.</string>
+    <string name="catalog_read_only_hint">Catálogo administrado por el administrador del sistema.</string>
+    <string name="new_location">Nueva ubicación</string>
+    <string name="edit_location">Editar ubicación</string>
+    <string name="new_category">Nueva categoría</string>
+    <string name="edit_category">Editar categoría</string>
+    <string name="label_name">Nombre</string>
+    <string name="label_address">Dirección / referencia</string>
+    <string name="label_description_optional">Descripción (opcional)</string>
+    <string name="label_color">Color</string>
+    <string name="hint_color">#059669</string>
+    <string name="error_name">El nombre es obligatorio</string>
+    <string name="error_color">Usa el formato #RRGGBB</string>
+    <string name="saved_locally">Guardado. Se sincronizará con el servidor.</string>
+    <string name="deleted_locally">Eliminado. Se sincronizará con el servidor.</string>
+    <string name="new_template">Nueva plantilla</string>
+    <string name="edit_template">Editar plantilla</string>
+    <string name="label_category">Categoría</string>
+    <string name="hint_select_category">Selecciona una categoría</string>
+    <string name="label_minutes">Tiempo estimado (minutos)</string>
+    <string name="checkpoints_section">Puntos de control</string>
+    <string name="action_add_question">Agregar punto de control</string>
+    <string name="hint_question">Descripción del punto de control</string>
+    <string name="required_short">Oblig.</string>
+    <string name="action_save_template">Guardar plantilla</string>
+    <string name="action_delete_template">Eliminar plantilla</string>
+    <string name="error_category">Selecciona una categoría</string>
+    <string name="error_minutes">Indica un tiempo entre 1 y 600 minutos</string>
+    <string name="confirm_delete_item">¿Eliminar \"%1$s\"?</string>
+    <string name="cd_remove">Quitar</string>
+    <string name="cd_add">Agregar</string>
+    <string name="location_subtitle_none">Sin dirección registrada</string>
+
+    <!-- Google Maps (ubicaciones) -->
+    <string name="label_location_address">Dirección</string>
+    <string name="label_location_reference">Punto de referencia (opcional)</string>
+    <string name="hint_location_reference">Ej.: frente al parque central, portón azul</string>
+    <string name="map_section">Ubicación en el mapa</string>
+    <string name="map_pick_hint">Toca el mapa para marcar el lugar exacto. Puedes arrastrar el marcador para ajustarlo.</string>
+    <string name="map_not_configured">El mapa no está disponible en esta compilación (falta MAPS_API_KEY en local.properties). Puedes guardar la ubicación sin punto en el mapa.</string>
+    <string name="map_point_value">Punto marcado: %1$s</string>
+    <string name="map_point_none">Sin punto en el mapa</string>
+    <string name="map_clear_point">Quitar punto</string>
+    <string name="action_directions">Cómo llegar</string>
+    <string name="location_reference_value">Referencia: %1$s</string>
+    <string name="maps_app_missing">No hay una app instalada para abrir Google Maps</string>
+    <string name="template_subtitle">%1$s • %2$d preguntas • %3$d min</string>
+    <!-- Roles, planificación y seguimiento -->
+    <string name="status_overdue">Vencida</string>
+    <string name="status_overdue_plural">Vencidas</string>
+    <string name="total_label">Total</string>
+    <string name="tab_overdue">Vencidas (%1$d)</string>
+    <string name="empty_overdue">No hay inspecciones vencidas.</string>
+    <string name="empty_pending_inspector">No tienes inspecciones pendientes asignadas.</string>
+    <string name="empty_completed_inspector">Aún no has completado inspecciones.</string>
+    <string name="empty_dashboard_title_inspector">No tienes inspecciones asignadas</string>
+    <string name="empty_dashboard_message_inspector">Cuando el administrador te asigne una inspección, aparecerá aquí con su fecha programada.</string>
+    <string name="overdue_detail">Vencida: estaba programada para el %1$s (%2$d día(s) de atraso). Aún puede completarse.</string>
+    <string name="completed_late_detail">Completada el %1$s, %2$d día(s) después de la fecha programada.</string>
+    <string name="supervision_read_only">Vista de supervisión: solo el inspector asignado puede ejecutar esta inspección.</string>
+    <string name="filter_inspector_label">Inspector</string>
+    <string name="filter_all_inspectors">Todos los inspectores</string>
+    <string name="workload_title">Carga por inspector</string>
+    <string name="workload_counts">Pendientes %1$d · En progreso %2$d · Vencidas %3$d · Completadas %4$d</string>
+    <string name="workload_today">Hoy %1$d/%2$d</string>
+    <string name="workload_hint">Toca un inspector para ver sus inspecciones.</string>
+    <string name="no_inspectors">Aún no hay usuarios con rol Inspector.</string>
+    <string name="schedule_by_date_title">Programadas por fecha</string>
+    <string name="schedule_day_count">%1$d programada(s)</string>
+    <string name="planning_window_hint">Fechas permitidas: del %1$s al %2$s (máximo %3$d días hacia adelante).</string>
+    <string name="capacity_hint">%1$s tiene %2$d de %3$d inspecciones programadas ese día.</string>
+    <string name="capacity_full">%1$s ya tiene %2$d inspecciones ese día (capacidad máxima). Elige otro inspector u otra fecha.</string>
+    <string name="admin_only_create">Solo un administrador puede crear y asignar inspecciones.</string>
+    <string name="late_suffix">" · con retraso"</string>
+</resources>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav"
+    app:startDestination="@id/dashboardFragment">
+
+    <!-- Pestañas principales -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="sv.edu.ues.inspectflow.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_home" />
+
+    <fragment
+        android:id="@+id/inspectionsFragment"
+        android:name="sv.edu.ues.inspectflow.ui.inspections.InspectionsFragment"
+        android:label="@string/nav_inspections" />
+
+    <fragment
+        android:id="@+id/syncFragment"
+        android:name="sv.edu.ues.inspectflow.ui.sync.SyncFragment"
+        android:label="@string/nav_sync" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="sv.edu.ues.inspectflow.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile" />
+
+    <!-- Flujo de inspección -->
+    <fragment
+        android:id="@+id/chooseTemplateFragment"
+        android:name="sv.edu.ues.inspectflow.ui.templates.ChooseTemplateFragment"
+        android:label="@string/choose_template" />
+
+    <fragment
+        android:id="@+id/createInspectionFragment"
+        android:name="sv.edu.ues.inspectflow.ui.inspections.CreateInspectionFragment"
+        android:label="@string/create_inspection_title">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inspectionFragment"
+        android:name="sv.edu.ues.inspectflow.ui.inspection.InspectionFragment"
+        android:label="Inspección">
+        <argument
+            android:name="inspectionId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inspectionCompletedFragment"
+        android:name="sv.edu.ues.inspectflow.ui.inspection.InspectionCompletedFragment"
+        android:label="Inspección completada">
+        <argument
+            android:name="inspectionId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/incidentFormFragment"
+        android:name="sv.edu.ues.inspectflow.ui.incidents.IncidentFormFragment"
+        android:label="@string/new_incident_title">
+        <argument
+            android:name="inspectionId"
+            app:argType="string" />
+        <argument
+            android:name="questionId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <!-- Perfil y catálogos -->
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="sv.edu.ues.inspectflow.ui.profile.EditProfileFragment"
+        android:label="@string/edit_profile" />
+
+    <fragment
+        android:id="@+id/alertsFragment"
+        android:name="sv.edu.ues.inspectflow.ui.alerts.AlertsFragment"
+        android:label="@string/alerts_title" />
+
+    <fragment
+        android:id="@+id/catalogListFragment"
+        android:name="sv.edu.ues.inspectflow.ui.catalogs.CatalogListFragment"
+        android:label="@string/section_catalogs">
+        <argument
+            android:name="catalogType"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/locationFormFragment"
+        android:name="sv.edu.ues.inspectflow.ui.catalogs.LocationFormFragment"
+        android:label="@string/catalog_locations">
+        <argument
+            android:name="locationId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/templateFormFragment"
+        android:name="sv.edu.ues.inspectflow.ui.catalogs.TemplateFormFragment"
+        android:label="@string/catalog_templates">
+        <argument
+            android:name="templateId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+</navigation>
